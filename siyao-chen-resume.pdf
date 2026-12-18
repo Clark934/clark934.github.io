@@ -1,0 +1,80 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 4425 >>
+stream
+BT /F2 16 Tf 50 750 Td (SIYAO CHEN) Tj ET
+BT /F2 10 Tf 50 734 Td (Staff Software Engineer | Tech Lead, Facebook Subscriptions \(Meta One\)) Tj ET
+BT /F1 9 Tf 50 721 Td (siyao.chen92@gmail.com | linkedin.com/in/siyao-chen | New York, NY) Tj ET
+BT /F1 9 Tf 50 708 Td () Tj ET
+BT /F2 11 Tf 50 695 Td (SUMMARY) Tj ET
+BT /F1 9 Tf 50 679 Td (Staff Software Engineer at Meta since 2022 and Tech Lead for Facebook Subscriptions, providing technical) Tj ET
+BT /F1 9 Tf 50 666 Td (leadership to the team. I ship large releases across teams, including Links in Post, which I led end to end.) Tj ET
+BT /F1 9 Tf 50 653 Td (I build full stack across iOS, Android, and Web and work AI-native: the LLM plugins and skills I built were) Tj ET
+BT /F1 9 Tf 50 640 Td (adopted by my whole team. Experimentation is part of my regular work: I run 6+ A/B experiments every six) Tj ET
+BT /F1 9 Tf 50 627 Td (months to inform launch decisions. Previously drove a cross-team program bringing ~40K lab devices into) Tj ET
+BT /F1 9 Tf 50 614 Td (Meta Inventory for security compliance.) Tj ET
+BT /F1 9 Tf 50 601 Td () Tj ET
+BT /F2 11 Tf 50 588 Td (EXPERIENCE) Tj ET
+BT /F2 10 Tf 50 572 Td (Staff Software Engineer, Meta Platforms, Inc., New York, NY \(Jan. 2022 - Present\)) Tj ET
+BT /F2 9 Tf 50 559 Td (Links in Post \(Facebook Subscriptions / Meta One\), 2026, Team Tech Lead) Tj ET
+BT /F1 9 Tf 50 546 Td (- Set technical direction for the Facebook Subscriptions team and led Links in Post end to end, from system) Tj ET
+BT /F1 9 Tf 50 533 Td (  design through launch. Defined the paywall and entitlement approach for Facebook Pages and) Tj ET
+BT /F1 9 Tf 50 520 Td (  professional-mode accounts.) Tj ET
+BT /F1 9 Tf 50 507 Td (- Co-designed the tiering \(Free 2, Advanced 8, Expert 20, Max unlimited link posts or comments a month\)) Tj ET
+BT /F1 9 Tf 50 494 Td (  and launched the lightest, latest version on a new codebase. Links in posts and comments are correctly) Tj ET
+BT /F1 9 Tf 50 481 Td (  detected and counted against quota, with the paygate enforced at the limit.) Tj ET
+BT /F1 9 Tf 50 468 Td (- Participated in the cross-functional launch process for the September 15, 2026 Meta One launch.) Tj ET
+BT /F1 9 Tf 50 455 Td (- Built LLM plugins, skills, and agentic workflows, including MCP tooling, adopted by the whole team.) Tj ET
+BT /F2 9 Tf 50 442 Td (Patch Management: Lab Device Inventory and Security Compliance, 2025) Tj ET
+BT /F1 9 Tf 50 429 Td (- Drove a cross-team program that brought ~40K lab devices into Meta Inventory.) Tj ET
+BT /F1 9 Tf 50 416 Td (- Defined and built discovery and registration systems. Aligned partner teams on agents per device type;) Tj ET
+BT /F1 9 Tf 50 403 Td (  every registered device reports security issues, closing the compliance gap.) Tj ET
+BT /F2 9 Tf 50 390 Td (LabNet: Meta Reality Labs Network Management) Tj ET
+BT /F1 9 Tf 50 377 Td (- Led full-stack development for Reality Labs hardware lifecycle management across thousands of lab locations.) Tj ET
+BT /F2 10 Tf 50 364 Td (Data Operations Engineer, Crystal Equation Corporation \(@ Meta\), New York, NY \(Mar. 2019 - Jan. 2022\)) Tj ET
+BT /F1 9 Tf 50 351 Td (- Project Lead for DataOps Monitoring Services, covering 50K+ pipelines and ~500K failures a month.) Tj ET
+BT /F1 9 Tf 50 338 Td (- Built monitoring, alerting, and auto-remediation. Grew chatbot MAU ~31%; rate limiter availability) Tj ET
+BT /F1 9 Tf 50 325 Td (  from 90% to 99.98%.) Tj ET
+BT /F1 9 Tf 50 312 Td () Tj ET
+BT /F2 11 Tf 50 299 Td (EDUCATION) Tj ET
+BT /F1 9 Tf 50 283 Td (Fordham University, Gabelli School of Business \(Aug. 2017 - Dec. 2018\)) Tj ET
+BT /F1 9 Tf 50 270 Td (M.S. in Business Analytics, GPA 3.963, New York, NY) Tj ET
+BT /F1 9 Tf 50 257 Td (East China Normal University \(Sept. 2010 - July 2014\)) Tj ET
+BT /F1 9 Tf 50 244 Td (B.S. in Mathematics and Applied Mathematics, Shanghai, China) Tj ET
+BT /F1 9 Tf 50 231 Td () Tj ET
+BT /F2 11 Tf 50 218 Td (TECHNICAL SKILLS) Tj ET
+BT /F1 9 Tf 50 202 Td (- AI: AI-assisted development, LLM applications, prompt engineering, AI agents, agentic workflows, MCP) Tj ET
+BT /F1 9 Tf 50 189 Td (- Full Stack: iOS, Android, Web; Python, JavaScript/TypeScript, SQL, Hack/PHP; React, GraphQL, CI/CD) Tj ET
+BT /F1 9 Tf 50 176 Td (- Experimentation: A/B testing and experimentation) Tj ET
+BT /F1 9 Tf 50 163 Td (- Systems and Leadership: technical strategy, system design, cross-team alignment, distributed systems) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000004728 00000 n 
+0000004798 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4873
+%%EOF
