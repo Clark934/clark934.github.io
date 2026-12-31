@@ -56,6 +56,11 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <p>最复杂的是，这个项目不是在一张白纸上做测试，它介入了另一个正在跑的实验。Meta Verified 的实验还没结束，Meta One 的实验就要开。而且一开始测试的 quota，跟最后上线的 quota 不是同一种，设计还要适配新的 subscription plan，另一个 plan 的实验同时还活着。</p>
 <p>两个实验重叠，开起来容易，读结果难。一旦互相干扰，两个结果都说明不了问题：数字动了，你不知道是哪一个改动动的。那两个星期我做了很多工作，就是让两个实验不互相冲突，适配新的 subscription plan，同时保证结果还能解读。实验最后开起来了。正是这段不性感的设计工作，让后面每一个决策，包括 12 月的重新设计，都能站在可信的数据上。</p>
 
+<h2>每个 composer、每个界面：堵 loophole</h2>
+<p>配额只有在所有地方都生效，才算真的。用户可以在几乎任何界面 post：iOS、Android、web 上的 facebook.com、Meta Business Suite。每个平台的每个 composer 都要执行同一条规则：超了 quota 又不 exempt，就应该被 paygate，不管帖子从哪里发。</p>
+<p>听起来是一条规则，实际是一个巨多 validation 的长尾问题。每个 composer 都有自己在跑的实验，新老 composer 并行存在，新的那些在 code 里都难发现。不止一次，测试时才发现一个新 composer 已经在测了，我们还没算进去。漏掉一个，它就是 loophole：一个配额根本不生效的界面，而且这种消息传得很快。</p>
+<p>所以工作变成了一个循环：把每个界面都列出来，逐个 validation paygate，发现 loophole，patch 掉，再来一遍。测试里不断冒出新 composer，名单越拉越长，每一个都要适配同一套 quota 和 exemption 规则。不性感、无穷无尽的 validation，但它决定了这个政策是纸面上的，还是在 Facebook 规模上真的成立。</p>
+
 <h2>2026 年 9 月：上线，然后争议</h2>
 <p>2026 年 9 月 15 日 Meta One 全球上线，链接上限扩到多得多的 Page。上线配额很严：免费 2 个，Essential 2 个，Advanced 8 个，Expert 20 个，Max 无限。评论也开始计数，堵住了「链接放第一条评论」的老办法。</p>
 <p>反应来得很快。Press Gazette 把它叫作「cash-for-links scheme」（链接收费计划）。社交媒体专家 Matt Navarra 对他们说，公开卖更高的链接额度是「pretty extraordinary shift」（相当惊人的转变），还指出出版商甚至没被明确告知自己被排除在外。一些小出版商报告说自己还是撞到了上限。SEO 老手 Bill Hartzer 后来总结这条弧线：「Nine months later the test became a price list.」（九个月后，测试变成了价目表。）</p>
