@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Links in Post 完整故事 | Siyao Chen</title>
+<meta name="description" content="我带队做 Facebook Subscriptions 的 Links in Post：每月 2 个免费链接的争议，和一次用数据把免费额度翻四倍的重新设计。">
+<link rel="canonical" href="https://siyaochen.com/zh/links-in-post/">
+<link rel="alternate" hreflang="en" href="https://siyaochen.com/links-in-post/">
+<link rel="alternate" hreflang="zh-CN" href="https://siyaochen.com/zh/links-in-post/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#171717;--muted:#525252;--line:#e5e5e5;--accent:#2563eb;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--fg:#f5f5f5;--muted:#a3a3a3;--line:#262626;--accent:#60a5fa;--card:#171717}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.85}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+nav{display:flex;justify-content:space-between;font-size:14px;margin-bottom:48px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-family:"Space Grotesk",Inter,sans-serif;font-size:36px;line-height:1.25;margin:0 0 12px}
+h2{font-family:"Space Grotesk",Inter,sans-serif;font-size:23px;margin:44px 0 10px}
+p{margin:0 0 16px}.lede{font-size:18px;color:var(--muted)}
+blockquote{margin:24px 0;padding:4px 0 4px 20px;border-left:3px solid var(--accent);color:var(--muted)}
+blockquote p{margin:0 0 6px}cite{font-size:14px;font-style:normal}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:28px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:26px;font-family:"Space Grotesk",sans-serif}
+.stat span{font-size:13px;color:var(--muted)}
+.refs{font-size:14px;color:var(--muted)}.refs li{margin-bottom:8px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/zh/">&larr; Siyao Chen</a><a href="/links-in-post/">English</a></nav>
+<h1>Links in Post 完整故事</h1>
+<p class="lede">我在 Meta 带 Facebook Subscriptions（Meta One）的工程。Links in Post 是我从头带到尾的功能：带链接的帖子和评论会被检测、计入每月配额，超了就进付费墙。它成了 Facebook 订阅收入的最大驱动力。这页讲完整 journey，包括我们改主意的那部分。</p>
+
+<div class="stats">
+<div class="stat"><b>2 &rarr; 8</b><span>每月免费链接，重新设计前后</span></div>
+<div class="stat"><b>15M+</b><span>Meta One 上线时订阅与试用数（Meta，2026 年 9 月）</span></div>
+<div class="stat"><b>3 个月</b><span>从 9 月上线到 12 月重新设计</span></div>
+<div class="stat"><b>5 档</b><span>新方案 8 / 16 / 24 / 48 / 无限</span></div>
+</div>
+
+<h2>从一个测试开始</h2>
+<p>2025 年 12 月，Meta 开始测试一个上限：部分没有付费订阅的 Facebook Page 和专业模式账号，每月只能发 2 条带链接的自然帖。Meta 对 TechCrunch 的说法是，这是个有限测试，看更多链接帖能不能给订阅用户带来额外价值。新闻出版商不在测试里，评论里的链接也不计数。</p>
+<p>2026 年上半年小范围测试一直在跑。我们组把整套系统在 iOS、Android、Web 三端做出来：帖子、Reels、评论里的链接检测，配额计数，付费墙，还有决定谁能发多少的分档。</p>
+
+<h2>2026 年 9 月：上线，然后争议</h2>
+<p>2026 年 9 月 15 日 Meta One 全球上线，链接上限扩到多得多的 Page。上线配额很严：免费 2 个，Essential 2 个，Advanced 8 个，Expert 20 个，Max 无限。评论也开始计数，堵住了「链接放第一条评论」的老办法。</p>
+<p>反应来得很快。Press Gazette 把它叫作「cash-for-links scheme」（链接收费计划）。社交媒体专家 Matt Navarra 对他们说，公开卖更高的链接额度是「pretty extraordinary shift」（相当惊人的转变），还指出出版商甚至没被明确告知自己被排除在外。一些小出版商报告说自己还是撞到了上限。SEO 老手 Bill Hartzer 后来总结这条弧线：「Nine months later the test became a price list.」（九个月后，测试变成了价目表。）</p>
+<blockquote><p>「Facebook used to court publishers for their links and now it's experimenting with charging pages for the privilege of sending people away from Facebook.」</p><cite>Matt Navarra，Press Gazette，2026 年 10 月 7 日</cite></blockquote>
+<p>商业上这个功能是成功的。但它也惹恼了人，而且一部分恼火是合理的。一个月 2 个链接，对一个小生意不够用：菜单、预约链接、活动帖，一周就用完了。Essential 付了钱还不加链接，让整个阶梯显得惩罚性大于慷慨。</p>
+
+<h2>决策：让一部分收入，换信任</h2>
+<p>这是我最自豪的部分。我们把数据放在一起看：使用模式、Page 实际在哪里撞上限、哪些配置被误伤、公众反馈是什么。然后重新设计了分档。</p>
+<p>2026 年 12 月，新配额公开上线：</p>
+<table>
+<tr><th>方案</th><th>之前</th><th>之后</th></tr>
+<tr><td>无订阅</td><td>2</td><td><strong>8</strong></td></tr>
+<tr><td>Essential</td><td>2</td><td><strong>16</strong></td></tr>
+<tr><td>Advanced</td><td>8</td><td><strong>24</strong></td></tr>
+<tr><td>Expert</td><td>20</td><td><strong>48</strong></td></tr>
+<tr><td>Max</td><td>无限</td><td><strong>无限</strong></td></tr>
+</table>
+<p>免费链接翻了四倍。每个付费档都涨了，Essential 也终于加链接，不再和免费额度一样。我们知道这会让回一部分收入。还是做了，因为一个让人 resent 的订阅，不如一个让人主动选择的订阅值钱。</p>
+<p>同样多的工作花在划范围上。我们对链接配置做了分类，只有范围内的链接才计入配额。已经带链接的帖子下面，评论里再加链接不计数。指向 Meta 自家平台的链接、联盟合作链接、广告里的链接不计数。把这些边界划对不性感，但它决定了这个政策感觉是公平，还是像个陷阱。</p>
+<p>到 12 月底，外面的指南开始改口。一家写道：「Many guides still say 2, but Meta has raised it.」（很多指南还写着 2，但 Meta 已经提高了。）</p>
+
+<h2>我从中学到的</h2>
+<p>把功能做出来是容易的部分，AI 时代每个季度都更容易。难的是决策：上限严到什么程度会破信任，哪些配置该豁免，数据说该让收入的时候敢不敢让。这是我想继续做的工作。用使用数据、实验和用户反馈做上线和取舍决策，并且愿意公开修正。</p>
+<p>我每半年跑 6 个以上 A/B 实验来决定什么上线。Links in Post 是其中最大的决策，12 月的重新设计是我在任何面试里第一个愿意捍卫的。</p>
+
+<h2>References</h2>
+<ul class="refs">
+<li>TechCrunch，2025 年 12 月 17 日：<a href="https://techcrunch.com/2025/12/17/facebook-is-testing-a-link-posting-limit-for-professional-accounts-and-pages/">Facebook is testing a link-posting limit for professional accounts and pages</a></li>
+<li>Meta Newsroom，2026 年 9 月 15 日：<a href="https://about.fb.com/news/2026/09/introducing-meta-one-subscription-service-more-features-ai/amp/">Introducing Meta One</a></li>
+<li>Press Gazette，2026 年 10 月 7 日：<a href="https://pressgazette.co.uk/platforms/facebook-cash-for-links-scheme-excludes-publishers-for-now/">Facebook cash-for-links scheme excludes publishers (for now)</a></li>
+<li>Bill Hartzer，2026 年 12 月：<a href="https://www.billhartzer.com/social-media/facebook-meta-one-paid-links-google-ftc/">Facebook Now Sells Link Posts. Is That a Paid Link to Google?</a></li>
+<li>GroSpeed，2026 年 12 月 26 日（读 Meta Help Center）：<a href="https://grospeed.com/blog/facebook-link-limit">Facebook Link Limit: Pages Get 8 Free Links a Month, Not 2</a></li>
+<li>MeetEdgar，2026 年 12 月：<a href="https://meetedgar.com/blog/facebook-link-limit">Facebook Link Limit: When It's Time to Look Beyond Facebook</a></li>
+<li>Facebook Help Center：「About links in organic Facebook Page posts, reels and comments」（配额表与豁免，2026 年 12 月经上述来源读到）</li>
+</ul>
+
+<footer>Siyao Chen &middot; Software Engineer &amp; Tech Lead, Facebook Subscriptions at Meta &middot; <a href="/zh/">siyaochen.com</a></footer>
+</main>
+</body>
+</html>

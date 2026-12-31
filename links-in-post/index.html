@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Links in Post: the full story | Siyao Chen</title>
+<meta name="description" content="How I led Links in Post on Facebook Subscriptions: a two-link limit, media controversy, and a data-driven redesign that quadrupled free links.">
+<link rel="canonical" href="https://siyaochen.com/links-in-post/">
+<link rel="alternate" hreflang="en" href="https://siyaochen.com/links-in-post/">
+<link rel="alternate" hreflang="zh-CN" href="https://siyaochen.com/zh/links-in-post/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#171717;--muted:#525252;--line:#e5e5e5;--accent:#2563eb;--card:#fafafa}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0a0a;--fg:#f5f5f5;--muted:#a3a3a3;--line:#262626;--accent:#60a5fa;--card:#171717}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.75}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+nav{display:flex;justify-content:space-between;font-size:14px;margin-bottom:48px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-family:"Space Grotesk",Inter,sans-serif;font-size:40px;line-height:1.15;margin:0 0 12px}
+h2{font-family:"Space Grotesk",Inter,sans-serif;font-size:24px;margin:44px 0 10px}
+p{margin:0 0 16px}.lede{font-size:19px;color:var(--muted)}
+blockquote{margin:24px 0;padding:4px 0 4px 20px;border-left:3px solid var(--accent);color:var(--muted)}
+blockquote p{margin:0 0 6px}cite{font-size:14px;font-style:normal}
+table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:28px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:26px;font-family:"Space Grotesk",sans-serif}
+.stat span{font-size:13px;color:var(--muted)}
+.refs{font-size:14px;color:var(--muted)}.refs li{margin-bottom:8px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">&larr; Siyao Chen</a><a href="/zh/links-in-post/">中文</a></nav>
+<h1>Links in Post: the full story</h1>
+<p class="lede">I lead engineering on Facebook Subscriptions (Meta One). Links in Post is the feature I led end to end: link posts and comments are detected, counted against a monthly quota, and paygated past the limit. It became the top driver of Facebook subscription revenue. This is the journey, including the part where we changed our minds.</p>
+
+<div class="stats">
+<div class="stat"><b>2 &rarr; 8</b><span>free links per month, before and after the redesign</span></div>
+<div class="stat"><b>15M+</b><span>Meta One subscriptions and trials at launch (Meta, Sep 2026)</span></div>
+<div class="stat"><b>3 months</b><span>from September launch to December redesign</span></div>
+<div class="stat"><b>5 tiers</b><span>8 / 16 / 24 / 48 / unlimited in the new plan</span></div>
+</div>
+
+<h2>It started as a test</h2>
+<p>In December 2025, Meta began testing a cap: some Facebook Pages and professional-mode profiles without a paid subscription could share links in only two organic posts a month. Meta described it to TechCrunch as a limited test of whether more link posts add value for subscribers. Publishers were left out, and links in comments did not count.</p>
+<p>Small-scale testing ran through the first half of 2026. My team built the full system across iOS, Android, and Web: detection of links in posts, reels, and comments, quota counting, the paygate, and the tiering that decides who gets how many.</p>
+
+<h2>September 2026: launch, and controversy</h2>
+<p>On September 15, 2026, Meta One launched globally, and the link limit reached far more Pages. The launch quotas were strict: 2 free links a month, 2 on Essential, 8 on Advanced, 20 on Expert, unlimited on Max. Comments now counted too, which closed the old "link in the first comment" workaround.</p>
+<p>The reaction was immediate. Press Gazette called it a "cash-for-links scheme." Social media expert Matt Navarra told them selling higher link allowances was a "pretty extraordinary shift," and noted publishers had not even been told explicitly that they were excluded. Small publishers reported hitting the limit anyway. SEO veteran Bill Hartzer later summed up the arc: "Nine months later the test became a price list."</p>
+<blockquote><p>"Facebook used to court publishers for their links and now it's experimenting with charging pages for the privilege of sending people away from Facebook."</p><cite>Matt Navarra, via Press Gazette, October 7, 2026</cite></blockquote>
+<p>The feature worked commercially. It also made people angry, and some of that anger was fair. Two links a month is not enough for a small business that posts a menu, a booking link, and an event in the same week. The Essential plan adding zero links made the ladder feel punitive rather than generous.</p>
+
+<h2>The decision: trade revenue for trust</h2>
+<p>This is the part I am most proud of. We looked at the data together: usage patterns, where Pages actually hit the cap, which configurations were being caught that should not be, and the public feedback. Then we redesigned the tiering.</p>
+<p>In December 2026 we publicly launched the new quotas:</p>
+<table>
+<tr><th>Plan</th><th>Before</th><th>After</th></tr>
+<tr><td>No subscription</td><td>2</td><td><strong>8</strong></td></tr>
+<tr><td>Essential</td><td>2</td><td><strong>16</strong></td></tr>
+<tr><td>Advanced</td><td>8</td><td><strong>24</strong></td></tr>
+<tr><td>Expert</td><td>20</td><td><strong>48</strong></td></tr>
+<tr><td>Max</td><td>Unlimited</td><td><strong>Unlimited</strong></td></tr>
+</table>
+<p>Free links quadrupled. Every paid tier went up, and Essential finally adds links instead of matching the free allowance. We knew this would give back some revenue. We did it anyway, because a subscription people resent is worth less than one they choose.</p>
+<p>Just as much work went into scoping. We classified link configurations so only in-scope links count against quota. Extra links in the comments of a post that already contains a link do not count. Links to Meta's own platforms, affiliate partnership links, and links in ads do not count. Getting those boundaries right is unglamorous, and it is most of the difference between a policy that feels fair and one that feels like a trap.</p>
+<p>By late December, guides were being rewritten. As one put it: "Many guides still say 2, but Meta has raised it."</p>
+
+<h2>What I took from it</h2>
+<p>Building the feature was the easy part, and in the AI era it gets easier every quarter. The hard part was deciding: how strict a limit can be before it breaks trust, which configurations deserve an exemption, and when the data says to give revenue back. That is the work I want to keep doing. Make launch and tradeoff decisions from usage data, experiments, and user feedback, and be willing to revise them in public.</p>
+<p>I run 6+ A/B experiments every six months to decide what ships. Links in Post was the biggest of those decisions, and the December redesign is the one I would defend first in any interview.</p>
+
+<h2>References</h2>
+<ul class="refs">
+<li>TechCrunch, Dec 17, 2025: <a href="https://techcrunch.com/2025/12/17/facebook-is-testing-a-link-posting-limit-for-professional-accounts-and-pages/">Facebook is testing a link-posting limit for professional accounts and pages</a></li>
+<li>Meta Newsroom, Sep 15, 2026: <a href="https://about.fb.com/news/2026/09/introducing-meta-one-subscription-service-more-features-ai/amp/">Introducing Meta One</a></li>
+<li>Press Gazette, Oct 7, 2026: <a href="https://pressgazette.co.uk/platforms/facebook-cash-for-links-scheme-excludes-publishers-for-now/">Facebook cash-for-links scheme excludes publishers (for now)</a></li>
+<li>Bill Hartzer, Dec 2026: <a href="https://www.billhartzer.com/social-media/facebook-meta-one-paid-links-google-ftc/">Facebook Now Sells Link Posts. Is That a Paid Link to Google?</a></li>
+<li>GroSpeed, Dec 26, 2026 (reading Meta's Help Center): <a href="https://grospeed.com/blog/facebook-link-limit">Facebook Link Limit: Pages Get 8 Free Links a Month, Not 2</a></li>
+<li>MeetEdgar, Dec 2026: <a href="https://meetedgar.com/blog/facebook-link-limit">Facebook Link Limit: When It's Time to Look Beyond Facebook</a></li>
+<li>Facebook Help Center: "About links in organic Facebook Page posts, reels and comments" (quota table and exemptions, as read by the sources above in December 2026)</li>
+</ul>
+
+<footer>Siyao Chen &middot; Software Engineer &amp; Tech Lead, Facebook Subscriptions at Meta &middot; <a href="/">siyaochen.com</a></footer>
+</main>
+</body>
+</html>
